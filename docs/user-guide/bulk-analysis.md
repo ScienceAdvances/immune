@@ -146,6 +146,12 @@ Downsampling delegates without-replacement sampling to scikit-bio and retains
 
 ## Longitudinal expansion without replicates
 
+For the paper-faithful CloneTrack 2023 workflow, use
+`iu.pp.clonetrack_abundance` and `iu.tl.clonetrack_priming(method="original")`.
+See [the CloneTrack guide](clonetrack.md) for its Bonferroni/0.001, historical
+absence and longitudinal QC rules, plus the explicitly optional Holm method.
+The interface below remains the legacy exploratory BH workflow.
+
 ```python
 expansion = iu.tl.longitudinal_expansion(
     bulk,

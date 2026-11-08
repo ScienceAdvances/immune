@@ -1,6 +1,10 @@
 """Preprocessing: canonicalization, clonotypes, matrices and object conversion."""
 
 from .bulk import abundance_matrix
+from .clonetrack import (
+    clonetrack_abundance,
+    clonetrack_sequence_qc,
+)
 from .clonotypes import (
     CloneDefinition,
     add_clonotype_ids,
@@ -19,6 +23,8 @@ __all__ = [
     "add_clonotypes_to_anndata",
     "canonicalize",
     "clone_abundance",
+    "clonetrack_abundance",
+    "clonetrack_sequence_qc",
     "downsample_repertoire",
     "filter_repertoire",
     "link_bulk_to_single_cell",

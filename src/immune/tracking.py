@@ -118,6 +118,9 @@ def longitudinal_expansion(
 ):
     """Legacy table tests or donor-specific native-object longitudinal tests.
 
+    This is the legacy exploratory BH method, not the paper replication.
+    Use tl.clonetrack_priming(method="original") for the 2023 paper rules.
+
     Native mode uses the earliest timepoint per donor, or a donor->sample
     baseline mapping. Bonferroni corrects timepoint selection; BH correction
     then covers all tested donor/clone combinations.

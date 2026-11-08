@@ -58,7 +58,9 @@ def _set_cell_ids(adata, *, library_id, sample_id, donor_id=None):
     adata.obs["sample_id"] = str(sample_id)
     if donor_id is not None:
         adata.obs["donor_id"] = str(donor_id)
-    adata.obs_names = pd.Index(str(library_id) + ":" + adata.obs["barcode"].astype(str))
+    adata.obs_names = pd.Index(
+        (str(library_id) + ":" + adata.obs["barcode"].astype(str)).to_numpy(), name=None
+    )
     return adata
 
 

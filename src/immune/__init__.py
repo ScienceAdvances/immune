@@ -13,6 +13,16 @@ from .bulk import (
     skbio_beta_diversity,
     spectratype,
 )
+from .clonetrack import (
+    CloneTrackResult,
+    clonetrack_abundance,
+    clonetrack_boost,
+    clonetrack_expansion,
+    clonetrack_pairwise,
+    clonetrack_priming,
+    clonetrack_sequence_qc,
+    clonetrack_timecourse,
+)
 from .clonotypes import (
     CloneDefinition,
     add_clonotype_ids,
@@ -54,6 +64,7 @@ from .stats import repertoire_metrics, test_longitudinal_expansion, timecourse
 
 __all__ = [
     "CloneDefinition",
+    "CloneTrackResult",
     "ImmuneProject",
     "abundance_matrix",
     "add_clonotype_ids",
@@ -64,6 +75,13 @@ __all__ = [
     "clonality_proportion",
     "clonality_rank",
     "clone_abundance",
+    "clonetrack_abundance",
+    "clonetrack_boost",
+    "clonetrack_expansion",
+    "clonetrack_pairwise",
+    "clonetrack_priming",
+    "clonetrack_sequence_qc",
+    "clonetrack_timecourse",
     "coverage_diversity",
     "datasets",
     "differential_clonotype_abundance",

@@ -49,6 +49,15 @@ define_clonotypes = scirpy_define_clonotypes
 repertoire_summary = scirpy_summary
 scirpy_repertoire = run_scirpy_repertoire
 
+from .clonetrack import (
+    CloneTrackResult,
+    clonetrack_boost,
+    clonetrack_expansion,
+    clonetrack_pairwise,
+    clonetrack_map_cells,
+    clonetrack_priming,
+    clonetrack_timecourse,
+)
 from .specificity import (
     bcr_clonotypes,
     clonotype_modularity,
@@ -58,6 +67,7 @@ from .specificity import (
 )
 
 __all__ = [
+    "CloneTrackResult",
     "alpha_diversity",
     "annotate_bulk_matches",
     "annotate_clonality_proportion",
@@ -70,6 +80,12 @@ __all__ = [
     "clonality_rank",
     "clone_state_enrichment",
     "clone_summary",
+    "clonetrack_boost",
+    "clonetrack_expansion",
+    "clonetrack_pairwise",
+    "clonetrack_map_cells",
+    "clonetrack_priming",
+    "clonetrack_timecourse",
     "clonotype_modularity",
     "clonotype_network",
     "coverage_diversity",

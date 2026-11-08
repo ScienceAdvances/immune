@@ -39,8 +39,13 @@ bulk associations with paired-clone ambiguity preserved.
 - Sample-by-clonotype abundance tables with explicit count units.
 - Exact bulk-to-single-cell clonotype links, including unmatched and ambiguous
   mappings.
-- CloneTrack-compatible longitudinal modified Fisher testing with fold change,
-  best time point, multiple-time-point adjustment and FDR.
+- Paper-faithful CloneTrack 2023 functions: NT+V/J read abundance, pair-union
+  and timepoint Bonferroni, <0.001 priming selection, complete pre-vaccine
+  history and >=3 reads in >=2 samples QC. Explicit `method="holm"` is an
+  optional alternative with separate provenance. See
+  [the CloneTrack guide](docs/user-guide/clonetrack.md).
+- The legacy BH longitudinal interface remains available as an exploratory
+  method; it is not the paper's selection rule.
 - Pure-Python bulk summaries, scikit-bio alpha/beta diversity（包括 Pielou、
   Gini、inverse Simpson）, V/D/J usage, CDR3 spectratype, rarefaction,
   overlap matrices and seaborn plotting.
@@ -266,8 +271,9 @@ without adding expression algorithms to immune.
 - Count units are not interchangeable. Bulk MiXCR data commonly uses reads or
   molecules; Cell Ranger clonotypes use cells. `immune` records the chosen
   unit in abundance tables.
-- MiXCR can report fractional corrected clone counts. The longitudinal exact
-  test rounds them to the nearest integer only for Fisher's test.
+- MiXCR can report fractional corrected clone counts. The legacy exploratory
+  longitudinal test rounds them for Fisher's test; the strict CloneTrack
+  interfaces reject noninteger counts instead of silently approximating them.
 - scikit-bio alpha diversity rounds fractional corrected counts by default for
   count-based richness estimators such as Chao1.
 - The default bulk-to-single-cell match ignores V/J because pipelines may call
@@ -276,8 +282,9 @@ without adding expression algorithms to immune.
 - A cell with multiple qualifying TRB chains is retained in the raw chain
   table. Cell annotation currently selects the chain with the most UMI/read
   support and does not silently count the cell twice.
-- The compatibility layer uses the modified Fisher model for initial
-  usability. Replicate-aware beta-binomial/mixed models are planned.
+- Strict CloneTrack defaults to `method="original"`; `method="holm"` is an
+  explicitly recorded alternative. Its read-count model does not replace
+  biological replication or antigen-specific functional validation.
 
 ## Tests
 

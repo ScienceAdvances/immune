@@ -46,6 +46,13 @@ Longitudinal and differential analysis
    :toctree: generated
 
    longitudinal_expansion
+   CloneTrackResult
+   clonetrack_map_cells
+   clonetrack_pairwise
+   clonetrack_expansion
+   clonetrack_priming
+   clonetrack_boost
+   clonetrack_timecourse
    test_longitudinal_expansion
    timecourse
    track_clones

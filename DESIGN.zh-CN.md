@@ -10,6 +10,11 @@ immune 分析 bulk 与单细胞适应性免疫受体组库。当前重点是联�
 
 它包括 PhenoTrack 风格的克隆/状态分布与独立近似流量分析，以及 CloneTrack 风格的纵向扩增分析；保留 Python 原生 bulk 统计和 immunarch 的重要功能。包内不提供 VDJtools 命令行互操作模块。
 
+原文 2023 年严格接口为 `pp.clonetrack_abundance` 与 `tl.clonetrack_priming(method="original")`：
+固定 NT+V/J、reads、逐比较并集与时间点 Bonferroni、0.001、完整接种前历史和时间过程 QC。
+显式选择 `method="holm"` 才切换到联合克隆×时间校正；方法、参数与源码哈希均保存。
+该替代选项不标为原文复现；旧 `longitudinal_expansion` 保留为探索性 BH 接口。
+
 ## 2. 与其他包的职责边界
 
 | 包/后端 | 职责 |

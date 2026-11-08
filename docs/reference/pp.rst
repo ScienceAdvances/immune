@@ -14,6 +14,8 @@ Clonotypes and matrices
    CloneDefinition
    add_clonotype_ids
    clone_abundance
+   clonetrack_abundance
+   clonetrack_sequence_qc
    link_bulk_to_single_cell
    abundance_matrix
 

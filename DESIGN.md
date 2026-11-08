@@ -11,6 +11,12 @@ and connects MiXCR bulk clones to single-cell states.
 
 The package incorporates PhenoTrack-style clone/state distributions and
 independent-approximation flows, and CloneTrack-style longitudinal expansion.
+
+The paper-faithful 2023 interface is now `pp.clonetrack_abundance` plus
+`tl.clonetrack_priming(method="original")`. It uses NT+V/J reads, pair-union
+and timepoint Bonferroni, 0.001, complete pre-prime history and longitudinal QC.
+An explicit `method="holm"` changes the multiple-test family and records that
+choice; it is not labeled paper-compatible. See the CloneTrack user guide.
 It retains existing Python-native bulk statistics and important immunarch
 features. It has no VDJtools command-line interoperability namespace.
 
@@ -179,10 +185,16 @@ See `examples/rna_vdj_workflow.py` for an executable complete example.
   group effects require donor/sample-level models.
 - A zero/absent clone is not detected at the threshold; it does not establish
   extinction. Zero-depth samples cannot be used for expansion tests.
-- Longitudinal tests run separately within donors. Selection across follow-up
+- Legacy exploratory longitudinal tests run separately within donors. Selection across follow-up
   timepoints receives Bonferroni correction, then BH spans tested donor/clones.
   The inherited modified-Fisher statistic remains a CloneTrack-style method,
   not a general repeated-measures group-effect model.
+- Original CloneTrack tests are separate: `clonetrack_pairwise/expansion/priming`.
+  The default `original` reproduces the author's integer normalization, direction
+  guard, per-pair union correction and time-selection correction before filtering.
+  Optional `holm` jointly corrects every clone/time test without double-counting
+  time correction. Results preserve full parameters and implementation/reference
+  hashes; all biological/QC rules remain unchanged between these methods.
 - Native longitudinal sample metadata must have one sample per donor/timepoint;
   technical replicate libraries should be aggregated first.
 - Bulk matching defaults to equal sample IDs. Cross-time/tissue links require
