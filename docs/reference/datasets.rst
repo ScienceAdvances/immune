@@ -8,3 +8,5 @@
 
    toy_multimodal
    toy_bulk
+   toy_bulk_cohort
+   toy_bulk_bcr

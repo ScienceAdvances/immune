@@ -43,3 +43,22 @@ def result(data, key):
     """Return a copy of a result table (or the full entry if no table is stored)."""
     entry = data.uns["immune"][key]
     return copy.deepcopy(entry.get("table", entry))
+
+
+def receptor_labels(data, *, keys=("clone_id",), airr_mod="airr", gex_mod="gex"):
+    """Return an RNA-indexed left join, retaining NA for unobserved receptor labels."""
+    gex, airr = data.mod[gex_mod], airr_data(data, airr_mod)
+    if not gex.obs_names.is_unique:
+        raise ValueError("Duplicate RNA cell IDs")
+    shared = gex.obs_names.intersection(airr.obs_names)
+    for key in ("library_id", "barcode", "sample_id", "donor_id", "timepoint", "condition"):
+        if key in gex.obs and key in airr.obs:
+            a = gex.obs.loc[shared, key].astype("string")
+            b = airr.obs.loc[shared, key].astype("string")
+            if a.ne(b).any():
+                raise ValueError(f"Conflicting {key} for shared cell IDs")
+    out = airr.obs.loc[:, list(keys)].reindex(gex.obs_names).add_prefix(f"{airr_mod}:")
+    out[f"has_{airr_mod}"] = gex.obs_names.isin(airr.obs_names)
+    out.attrs["coverage"] = {"n_rna": len(out), "n_shared": len(shared),
+                             "n_airr_only": airr.n_obs - len(shared)}
+    return out

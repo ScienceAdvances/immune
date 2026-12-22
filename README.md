@@ -314,3 +314,10 @@ versions displayed in the footer.
 2. tcrdist3/GLIPH2 and antigen-database adapters.
 3. Sample-aware statistical tests for phenotype flow and clone kinetics.
 4. Reproducible HTML study reports with provenance and backend versions.
+
+## Exchange with single-cell RNA
+
+After clone assignment, `iu.get.receptor_labels(mdata)` returns a table in RNA
+cell order with `has_airr` and `airr:clone_id`. Check `table.attrs["coverage"]`
+before export. Missing receptor measurements remain missing. Pass a shared
+label-to-color mapping as `palette=` to `iu.pl.phenotype_composition`.

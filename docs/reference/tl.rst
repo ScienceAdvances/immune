@@ -104,3 +104,67 @@ Best-practice receptor analysis
    mutational_load
    clonotype_network
    clonotype_modularity
+
+Cohort statistics and sequence summaries
+----------------------------------------
+
+.. autosummary::
+   :toctree: generated
+
+   pcoa
+   permanova
+   anosim
+   permdisp
+   sample_feature_table
+   test_group_differences
+   public_combination
+   vj_pairing
+   overlap_metrics
+   cluster_cdr3
+   cluster_clonotypes
+   kmer_enrichment
+   sequence_logo_profile
+   aa_property_profile
+   clone_dynamics
+
+BCR-specific summaries
+----------------------
+
+.. autosummary::
+   :toctree: generated
+
+   classify_isotype
+   isotype_usage
+   class_switch
+   shm_summary
+   lineage_trees
+
+Antigen-specificity databases
+-----------------------------
+
+.. autosummary::
+   :toctree: generated
+
+   read_vdjdb
+   read_mcpas
+   read_specificity_db
+   annotate_specificity
+   specificity_summary
+
+Single-cell repertoire summaries
+--------------------------------
+
+.. autosummary::
+   :toctree: generated
+
+   chain_qc_summary
+   repertoire_diversity
+   clonal_expansion_summary
+   clone_size_rank
+   clone_sharing
+   clone_sharing_combinations
+   clone_distribution
+   expansion_by_phenotype
+   rarefy_sc
+   isotype_composition
+   clone_pseudotime

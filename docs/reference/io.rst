@@ -17,3 +17,6 @@ canonical chain table.
    read_h5ad
    read_h5mu
    write
+   read_vdjdb
+   read_mcpas
+   read_specificity_db

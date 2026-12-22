@@ -20,6 +20,16 @@ def airr_data(data, airr_mod="airr"):
     return adata
 
 
+def _uns_table(table):
+    """Normalise nullable string columns so AnnData can serialise them in ``uns``."""
+    table = table.copy()
+    for column in table.columns:
+        series = table[column]
+        if isinstance(series.dtype, pd.StringDtype):
+            table[column] = series.astype("category" if series.isna().any() else object)
+    return table
+
+
 def record(data, key, table=None, *, params=None, backend="immune"):
     try:
         backend_version = version(backend)
@@ -32,7 +42,7 @@ def record(data, key, table=None, *, params=None, backend="immune"):
         "schema_version": "1.0",
     }
     if table is not None:
-        entry["table"] = table
+        entry["table"] = _uns_table(table)
     data.uns.setdefault("immune", {})[key] = entry
 
 

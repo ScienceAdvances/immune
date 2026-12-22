@@ -29,7 +29,7 @@ from .clonotypes import (
     clone_abundance,
     link_bulk_to_single_cell,
 )
-from .io import read_10x, read_airr, read_mixcr
+from .io import read_10x, read_airr, read_mcpas, read_mixcr, read_specificity_db, read_vdjdb
 from .phenotype import phenotype_composition, phenotype_flow, phenotypic_flux
 from .plotting import (
     plot_bulk_diversity,
@@ -110,7 +110,10 @@ __all__ = [
     "rarefaction_curve",
     "read_10x",
     "read_airr",
+    "read_mcpas",
     "read_mixcr",
+    "read_specificity_db",
+    "read_vdjdb",
     "repertoire_metrics",
     "run_scirpy_repertoire",
     "scirpy_define_clonotypes",

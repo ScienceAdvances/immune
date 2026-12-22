@@ -418,3 +418,7 @@ def read_mixcr(
     result = _filter_rows(result, productive_only=productive_only)
     validate_rearrangements(result)
     return result
+
+
+# Antigen-specificity database readers (re-exported from specificity_db).
+from .specificity_db import read_mcpas, read_specificity_db, read_vdjdb  # noqa: E402,F401

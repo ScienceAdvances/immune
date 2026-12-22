@@ -16,5 +16,6 @@ single-cell
 integration
 rna-vdj
 best-practices
+advanced-analyses
 plotting
 ```

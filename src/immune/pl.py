@@ -20,6 +20,58 @@ from .plotting import (
     plot_spectratype,
 )
 from .singlecell import plot_scirpy
+from . import theme
+from .theme import (
+    PALETTES,
+    clean_axes,
+    dot_legend,
+    figure,
+    group_colors,
+    palette,
+    panel,
+    save,
+    set_style,
+    signif_bracket,
+    style,
+)
+from .plotting_bulk import (
+    aa_properties,
+    alluvial,
+    clone_cluster_summary,
+    diversity_box,
+    expansion_scatter,
+    isotype_bar,
+    isotype_flow,
+    lineage_tree,
+    ma_plot,
+    ordination,
+    overlap_heatmap,
+    rarefaction,
+    seqlogo,
+    shm_violin,
+    specificity_summary,
+    upset,
+    vj_chord,
+    vj_heatmap,
+    volcano,
+)
+from .plotting_sc import (
+    cdr3_logo,
+    chain_qc,
+    clone_distribution,
+    clone_highlight,
+    clone_pseudotime,
+    clone_size_rank,
+    clone_state_enrichment,
+    expansion_bar,
+    expansion_by_phenotype,
+    expansion_umap,
+)
+from .plotting_sc import embedding as embedding
+
+# Cross-module aliases for convenience.
+sharing_heatmap = overlap_heatmap
+clone_upset = upset
 
 # Scanpy-style plotting names omit the ``plot_`` prefix inside ``iu.pl``.
 bulk_diversity = plot_bulk_diversity
@@ -49,15 +101,13 @@ def clonotype_imbalance(data, **kwargs: Any):
 
 
 def clonotype_modularity(data, **kwargs: Any):
-    return plot_scirpy(data, "clonotype_modularity", **kwargs)
+    with theme.style("nature"):
+        return plot_scirpy(data, "clonotype_modularity", **kwargs)
 
 
 def clonotype_network(data, **kwargs: Any):
-    return plot_scirpy(data, "clonotype_network", **kwargs)
-
-
-def embedding(data, **kwargs: Any):
-    return plot_scirpy(data, "embedding", **kwargs)
+    with theme.style("nature"):
+        return plot_scirpy(data, "clonotype_network", **kwargs)
 
 
 def group_abundance(data, **kwargs: Any):
@@ -89,21 +139,50 @@ def vdj_usage(data, **kwargs: Any):
 
 
 __all__ = [
+    "PALETTES",
+    "aa_properties",
     "alpha_diversity",
+    "alluvial",
     "bulk_diversity",
     "bulk_repertoire_overlap",
     "bulk_spectratype",
+    "cdr3_logo",
+    "chain_qc",
+    "clean_axes",
     "clonal_expansion",
     "clonality",
+    "clone_cluster_summary",
+    "clone_distribution",
     "clone_embedding",
+    "clone_highlight",
+    "clone_pseudotime",
+    "clone_size_rank",
+    "clone_state_enrichment",
     "clone_trajectories",
+    "clone_upset",
     "clonotype_imbalance",
     "clonotype_modularity",
     "clonotype_network",
     "coverage_diversity",
+    "diversity_box",
+    "dot_legend",
     "embedding",
+    "expansion_bar",
+    "expansion_by_phenotype",
+    "expansion_scatter",
+    "expansion_umap",
+    "figure",
     "group_abundance",
+    "group_colors",
     "hill_diversity",
+    "isotype_bar",
+    "isotype_flow",
+    "lineage_tree",
+    "ma_plot",
+    "ordination",
+    "overlap_heatmap",
+    "palette",
+    "panel",
     "phenotype_composition",
     "phenotype_flow",
     "plot_bulk_diversity",
@@ -119,12 +198,26 @@ __all__ = [
     "plot_spectratype",
     "public_overlap",
     "public_repertoire",
+    "rarefaction",
     "rank_abundance",
     "repertoire_overlap",
     "repertoire_overlap_sc",
+    "save",
     "scirpy",
     "segment_usage",
+    "seqlogo",
+    "set_style",
+    "sharing_heatmap",
+    "shm_violin",
+    "signif_bracket",
+    "specificity_summary",
     "spectratype",
     "spectratype_sc",
+    "style",
+    "theme",
+    "upset",
     "vdj_usage",
+    "vj_chord",
+    "vj_heatmap",
+    "volcano",
 ]
