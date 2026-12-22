@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "immune"
-version = "0.6.0"
+version = "0.6.1"
 description = "Bulk and single-cell immune receptor repertoire analysis"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -39,6 +39,11 @@ docs = [
   "sphinx-copybutton>=0.5; python_version >= '3.12'",
   "sphinx-design>=0.7; python_version >= '3.12'",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ScienceAdvances/immune"
+Repository = "https://github.com/ScienceAdvances/immune"
+Issues = "https://github.com/ScienceAdvances/immune/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
