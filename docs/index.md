@@ -105,7 +105,7 @@ python -m pip install 'immune[bulk,singlecell,plot]'
 
 Use Python 3.10 or newer.
 
-{bdg-primary}`Version 0.5.0` {bdg-secondary}`MIT` {bdg-success}`Python`
+{bdg-primary}`Version 0.6.2` {bdg-secondary}`CC-BY-NC-SA-4.0` {bdg-success}`Python`
 :::
 
 :::{grid-item}
