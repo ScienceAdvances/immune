@@ -1,13 +1,15 @@
-# immune
+[![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2FScienceAdvances%2Fimmune%2Fmain%2Fpyproject.toml&query=%24.project.version&label=version&color=blue)](https://github.com/ScienceAdvances/immune/blob/main/pyproject.toml) [![PyPI](https://img.shields.io/pypi/v/immune)](https://pypi.org/project/immune/) [![Downloads](https://img.shields.io/pepy/dt/immune?logo=pypi&label=downloads)](https://pepy.tech/projects/immune) [![License](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2FScienceAdvances%2Fimmune%2Fmain%2Fpyproject.toml&query=%24.project.license&label=license&color=%23bd0000)](https://github.com/ScienceAdvances/immune/blob/main/LICENSE) [![Stars](https://img.shields.io/github/stars/ScienceAdvances/immune?style=flat&logo=GitHub&color=yellow)](https://github.com/ScienceAdvances/immune) [![Docs](https://img.shields.io/badge/docs-GitHub-007ec6?logo=readthedocs)](https://github.com/ScienceAdvances/immune/tree/main/docs)
+
+# ![immune — Immune repertoires in Python](docs/images/readme/banner.png)
 
 `immune` is a Python package for integrated analysis of bulk immune
 receptor sequencing and paired single-cell RNA/TCR data. It starts from the
 core ideas in CloneTrack and PhenoTrack, but uses current MiXCR, Cell Ranger
 and AIRR-style inputs and keeps clone-definition rules explicit.
 
-Version `0.5.0` uses native AnnData/MuData and a Scanpy-style public API:
-`io` reads data, `pp` preprocesses it, `tl` runs analyses and `pl` plots
-results. The recommended import is `import immune as iu`.
+The single-cell workflow uses AnnData and MuData. The API follows Scanpy
+conventions. Use `iu.io` to read data, `iu.pp` to preprocess it, `iu.tl` to run
+analyses and `iu.pl` to plot results after `import immune as iu`.
 
 The full Sphinx website lives in [`docs/`](docs/index.md) and includes
 installation, data-model, bulk, single-cell, integration and API documentation.
@@ -321,3 +323,11 @@ After clone assignment, `iu.get.receptor_labels(mdata)` returns a table in RNA
 cell order with `has_airr` and `airr:clone_id`. Check `table.attrs["coverage"]`
 before export. Missing receptor measurements remain missing. Pass a shared
 label-to-color mapping as `palette=` to `iu.pl.phenotype_composition`.
+
+## About the banner
+
+The ribbons connect six V segments to four J segments. Their widths show
+V–J pair counts pooled across the eight samples in the synthetic
+`iu.datasets.toy_bulk_cohort(seed=0)` dataset.
+[Recreate the banner](examples/readme_banner.py) with
+`python examples/readme_banner.py` after installing `immune[plot]`.
